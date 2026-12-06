@@ -16,6 +16,13 @@ import { plyStore } from "@/lib/plyStore";
 export function ScrollDirector() {
   useEffect(() => {
     const triggers: ScrollTrigger[] = [];
+    let raf = requestAnimationFrame(() => {
+      raf = 0;
+      build();
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
+    const build = () => {
     const html = document.documentElement;
 
     for (const s of scrollScript) {
@@ -27,6 +34,7 @@ export function ScrollDirector() {
           trigger: el,
           start: "top 55%",
           end: "bottom 55%",
+          refreshPriority: -10, // after the pinned sections have added their spacing
           onToggle: (self) => {
             if (self.isActive) plyStore.set({ mode: analysis ? "analysis" : "live", phase: s.phase });
           },
@@ -47,24 +55,26 @@ export function ScrollDirector() {
           trigger: el,
           start: "top top+=32",
           end: "bottom top+=32",
+          refreshPriority: -10,
           onToggle: (self) => self.isActive && (html.dataset.top = surface),
         }),
         ScrollTrigger.create({
           trigger: el,
           start: "top 50%",
           end: "bottom 50%",
+          refreshPriority: -10,
           onToggle: (self) => self.isActive && (html.dataset.mid = surface),
         }),
       );
     }
-    html.dataset.top ??= "light";
-    html.dataset.mid ??= "light";
+    };
 
     // Fonts and images change layout: refresh once everything has loaded
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
     return () => {
+      if (raf) cancelAnimationFrame(raf);
       triggers.forEach((t) => t.kill());
       window.removeEventListener("load", refresh);
     };

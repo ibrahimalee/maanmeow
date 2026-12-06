@@ -124,6 +124,7 @@ export const linkSets = {
 export const sectionIds = {
   hero: "opening",
   board: "games",
+  intro: "intro",
   record: "record",
   brilliant: "brilliant",
   method: "method",
@@ -141,6 +142,25 @@ export const nav = {
     { n: 4, label: "Method", target: sectionIds.method },
   ],
   cta: { label: "Book a lesson", target: sectionIds.contact },
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Intro — who he is, in his voice                                      */
+/* ------------------------------------------------------------------ */
+
+export const intro = {
+  kicker: "Every move is a lesson",
+  // [REVIEW WITH ABDULREHMAN]
+  lead: "I teach chess the way I play it: with a plan, with patience, and with every move explained.",
+  // [REVIEW WITH ABDULREHMAN]
+  body: "Lessons are one to one, online or in person in Islamabad. We work on your own games, the openings you actually play, and the tactics and endgames that decide results at your level. You leave each lesson knowing what to practise next.",
+  facts: [
+    { k: "Levels", v: "First lesson to 1800" },
+    { k: "Students", v: "Kids, parents, university players" },
+    { k: "Format", v: "Online + in person, Islamabad" },
+    { k: "Languages", v: person.languages },
+    { k: "Time zone", v: `${person.timeZoneLabel} (${person.utcOffset})` },
+  ],
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -187,6 +207,10 @@ export type KeyMoment = {
   note: string;
   /** Extra scroll distance in the Board section (1 = normal move). */
   dwell?: number;
+  /** Analysis arrows drawn on the board at this moment: [from, to]. */
+  arrows?: [string, string][];
+  /** Board effect at this moment. */
+  effect?: "pulse-king" | "file-dark" | "file-light";
 };
 
 export type GameId = "kingHunt" | "doubleSacrifice";
@@ -227,6 +251,7 @@ export const games: Record<GameId, GameEntry> = {
         // [REVIEW WITH ABDULREHMAN]
         note: "Open the file before the king knows it is in danger.",
         dwell: 2.5,
+        arrows: [["h5", "h4"], ["h8", "h5"]],
       },
       {
         ply: 28,
@@ -236,6 +261,8 @@ export const games: Record<GameId, GameEntry> = {
         // [REVIEW WITH ABDULREHMAN]
         note: "The bishop is worth less than the pawns around the king. Remove them and the queen walks in.",
         dwell: 3,
+        arrows: [["h3", "g2"]],
+        effect: "pulse-king",
       },
       {
         ply: 32,
@@ -245,6 +272,8 @@ export const games: Record<GameId, GameEntry> = {
         // [REVIEW WITH ABDULREHMAN]
         note: "A second bishop, given away to pull the king onto the h-file, the one file my queen already owns.",
         dwell: 3,
+        arrows: [["h4", "h2"]],
+        effect: "file-dark",
       },
       {
         ply: 34,
@@ -253,6 +282,7 @@ export const games: Record<GameId, GameEntry> = {
         // [REVIEW WITH ABDULREHMAN]
         note: "The bishop steps aside: the queen on h4 gives check, and the bishop now hits the queen on e2.",
         dwell: 2.5,
+        arrows: [["h4", "h2"], ["g4", "e2"]],
       },
       {
         ply: 36,
@@ -261,6 +291,8 @@ export const games: Record<GameId, GameEntry> = {
         // [REVIEW WITH ABDULREHMAN]
         note: "The rook on h8 has waited the whole game for this square. The queen lands, protected. Mate.",
         dwell: 3,
+        arrows: [["h8", "h1"]],
+        effect: "file-light",
       },
     ],
   },
@@ -287,6 +319,7 @@ export const games: Record<GameId, GameEntry> = {
         tag: "Brilliant",
         // [REVIEW WITH ABDULREHMAN]
         note: "The knight goes where it can be taken, because taking it costs Black the bishop that guards the e-file.",
+        arrows: [["c3", "d5"], ["e2", "e6"]],
       },
       {
         ply: 29,
@@ -295,6 +328,7 @@ export const games: Record<GameId, GameEntry> = {
         tag: "Brilliant",
         // [REVIEW WITH ABDULREHMAN]
         note: "A whole rook for one pawn of time. When Black takes back, the e-file opens straight to his king.",
+        arrows: [["d1", "d5"], ["e2", "e8"]],
       },
       {
         ply: 31,
@@ -303,6 +337,7 @@ export const games: Record<GameId, GameEntry> = {
         tag: "Discovered check",
         // [REVIEW WITH ABDULREHMAN]
         note: "One move, two threats: the queen on e2 checks down the open file and the bishop attacks the queen. Black can only answer one.",
+        arrows: [["e2", "e8"], ["b6", "c7"]],
       },
       {
         ply: 37,
@@ -344,7 +379,8 @@ export const scrollScript: {
 }[] = [
   { id: sectionIds.hero, phase: "OPENING", from: 0, to: 8 }, //       through 4...e5
   { id: sectionIds.board, phase: "ANALYSIS", from: 0, to: 36 }, //   driven by the board
-  { id: sectionIds.record, phase: "MIDDLEGAME", from: 8, to: 18 }, // through 9...Nxh5
+  { id: sectionIds.intro, phase: "OPENING", from: 8, to: 12 }, //   through 6...Nf6
+  { id: sectionIds.record, phase: "MIDDLEGAME", from: 12, to: 18 }, // through 9...Nxh5
   { id: sectionIds.brilliant, phase: "MIDDLEGAME", from: 18, to: 26 }, // through 13...e4
   { id: sectionIds.method, phase: "MIDDLEGAME", from: 26, to: 30 }, // through 15...Kd7
   { id: sectionIds.programs, phase: "ENDGAME", from: 30, to: 34 }, // through 17...Bg4+

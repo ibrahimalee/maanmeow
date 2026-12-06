@@ -15,14 +15,22 @@ export type KingInputs = {
   intro: number;
   /** freeze rotation (static render / reduced motion) */
   still?: boolean;
+  /** 0..1 the king tips over (contact section) */
+  fall?: number;
+  /** hide the scroll dolly (contact section) */
+  noScroll?: boolean;
 };
+
+/** Contact section: wider frame, looking at the board where the king falls. */
+export const FALLEN = { position: [1.5, 3.1, 9.4] as [number, number, number], target: [1.5, 0.35, 0] as [number, number, number] };
 
 export const CAMERA = { fov: 26, position: [0, 2.3, 11.4] as [number, number, number], target: 1.72 };
 
-function Rig({ inputs, detail }: { inputs: React.RefObject<KingInputs>; detail: "high" | "low" }) {
+function Rig({ inputs, detail, variant }: { inputs: React.RefObject<KingInputs>; detail: "high" | "low"; variant: "hero" | "fallen" }) {
   const tilt = useRef<THREE.Group>(null);
   const spin = useRef<THREE.Group>(null);
   const lift = useRef<THREE.Group>(null);
+  const pivot = useRef<THREE.Group>(null);
   const { camera } = useThree();
   const look = useRef(new THREE.Vector3(0, CAMERA.target, 0));
 
@@ -32,7 +40,8 @@ function Rig({ inputs, detail }: { inputs: React.RefObject<KingInputs>; detail: 
     const d = Math.min(dt, 1 / 30);
     const k = 1 - Math.pow(0.0025, d); // frame-rate independent ease
 
-    if (!i.still) spin.current.rotation.y += d * 0.16;
+    if (!i.still && !(i.fall && i.fall > 0)) spin.current.rotation.y += d * 0.16;
+    if (pivot.current) pivot.current.rotation.z = -(i.fall ?? 0) * 1.42;
 
     // lean toward the pointer, as if someone reached for it
     tilt.current.rotation.x = THREE.MathUtils.lerp(tilt.current.rotation.x, i.pointer.y * 0.09, k);
@@ -44,6 +53,12 @@ function Rig({ inputs, detail }: { inputs: React.RefObject<KingInputs>; detail: 
     lift.current.position.y = (1 - e) * -0.9;
 
     // scroll-out: the king slides aside, the camera dollies down toward the board
+    if (i.noScroll) {
+      camera.position.set(...FALLEN.position);
+      look.current.set(...FALLEN.target);
+      camera.lookAt(look.current);
+      return;
+    }
     const s = i.scroll;
     lift.current.position.x = s * 1.15;
     lift.current.rotation.y = s * -0.5;
@@ -56,19 +71,31 @@ function Rig({ inputs, detail }: { inputs: React.RefObject<KingInputs>; detail: 
   return (
     <group ref={lift}>
       <group ref={tilt}>
-        {/* the square it stands on */}
-        <mesh position={[0, -0.045, 0]}>
-          <boxGeometry args={[2.8, 0.09, 2.8]} />
-          <meshBasicMaterial color="#CFC5B1" toneMapped={false} />
-        </mesh>
-        <mesh position={[0, 0.0006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[2.8, 2.8]} />
-          <meshBasicMaterial color="#E6DFD1" toneMapped={false} />
-        </mesh>
-        <group ref={spin} rotation={[0, 0.62, 0]}>
-          <KingModel detail={detail} />
+        {/* the square it stands on (hero) / a rank of the board (contact) */}
+        {(variant === "fallen" ? [-2.8, 0, 2.8] : [0]).map((x) => {
+          const light = x === 0;
+          return (
+            <group key={x} position={[x, 0, 0]}>
+              <mesh position={[0, -0.045, 0]}>
+                <boxGeometry args={[2.8, 0.09, 2.8]} />
+                <meshBasicMaterial color={light ? "#CFC5B1" : "#1d1b18"} toneMapped={false} />
+              </mesh>
+              <mesh position={[0, 0.0006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[2.8, 2.8]} />
+                <meshBasicMaterial color={light ? "#E6DFD1" : "#2E2A25"} toneMapped={false} />
+              </mesh>
+            </group>
+          );
+        })}
+        {/* pivot on the base edge so the king tips, not slides */}
+        <group ref={pivot} position={[0.98, 0, 0]}>
+          <group position={[-0.98, 0, 0]}>
+            <group ref={spin} rotation={[0, 0.62, 0]}>
+              <KingModel detail={detail} />
+            </group>
+          </group>
         </group>
-        <ContactShadows position={[0, 0.003, 0]} scale={2.8} blur={2.2} opacity={0.6} far={1.4} resolution={detail === "high" ? 512 : 256} color="#0F0E0C" />
+        <ContactShadows position={[0, 0.003, 0]} scale={variant === "fallen" ? 8.4 : 2.8} blur={2.2} opacity={0.6} far={1.4} resolution={detail === "high" ? 512 : 256} color="#0F0E0C" />
       </group>
     </group>
   );
@@ -96,11 +123,13 @@ export default function KingScene({
   detail = "high",
   onReady,
   active = true,
+  variant = "hero",
 }: {
   inputs: React.RefObject<KingInputs>;
   detail?: "high" | "low";
   onReady?: () => void;
   active?: boolean;
+  variant?: "hero" | "fallen";
 }) {
   const [dpr] = useState<[number, number]>(detail === "high" ? [1, 2] : [1, 1.5]);
   return (
@@ -120,7 +149,7 @@ export default function KingScene({
     >
       <directionalLight position={[-4, 6, 4]} intensity={1.4} color="#fff6ea" />
       <Studio />
-      <Rig inputs={inputs} detail={detail} />
+      <Rig inputs={inputs} detail={detail} variant={variant} />
     </Canvas>
   );
 }
