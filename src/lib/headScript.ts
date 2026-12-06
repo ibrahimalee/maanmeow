@@ -1,0 +1,2 @@
+/** Inline in <head>: decides before first paint whether the preloader runs. */
+export const headScript = `(function(){var d=document.documentElement;d.classList.add('js');var r=false,s=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches;s=sessionStorage.getItem('az-board')==='1'}catch(e){}if(!r&&!s)d.classList.add('preload');setTimeout(function(){d.classList.add('reveal-all');d.classList.remove('preload')},6000)})();`;

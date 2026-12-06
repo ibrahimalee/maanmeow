@@ -33,11 +33,11 @@ export const person = {
   timeZoneLabel: "PKT",
   utcOffset: "UTC+5",
   university: "[UNIVERSITY NAME]",
-  ratingType: "[RATING TYPE]", // e.g. "PEAK BLITZ" / "RAPID"
-  languages: "[LANGUAGES]", // e.g. "English, Urdu"
+  ratingType: "RAPID",
+  languages: "English, Hindi, Urdu",
   coachingStat: "[NUMBER OF STUDENTS / YEARS COACHING]", // or set to null to remove
   replyTime: "[24 hours]",
-  lessonPlatforms: "[Zoom / Google Meet / Lichess / Chess.com]",
+  lessonPlatforms: "Zoom, Google Meet, Chess.com, Lichess or any platform you prefer",
   currency: "[PKR / USD]",
 } as const;
 
@@ -166,7 +166,7 @@ export const credentials = {
     label: "ALL PAKISTAN 17TH HEC INTER-UNIVERSITY CHESS CHAMPIONSHIP",
     stamp: "HEC INTER-UNI TOP 3",
   },
-  heroLine: ["CHESS COACH", "ISLAMABAD", "2000+ ON CHESS.COM", "HEC TOP 3"],
+  heroLine: ["CHESS COACH", "ISLAMABAD", "2000+ RAPID ON CHESS.COM", "HEC TOP 3"],
 } as const;
 
 /* ------------------------------------------------------------------ */

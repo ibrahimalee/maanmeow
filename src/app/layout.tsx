@@ -9,6 +9,8 @@ import { ScrollDirector } from "@/components/global/ScrollDirector";
 import { ScoresheetRail } from "@/components/global/ScoresheetRail";
 import { MobileBar } from "@/components/global/MobileBar";
 import { TabTitle } from "@/components/global/TabTitle";
+import { Preloader } from "@/components/global/Preloader";
+import { headScript } from "@/lib/headScript";
 
 const siteUrl = isPlaceholder(seo.siteUrl) ? "http://localhost:3000" : seo.siteUrl;
 
@@ -63,6 +65,10 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={fontVars} data-top="light" data-mid="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
+        <link rel="preload" href="/images/king.webp" as="image" type="image/webp" />
+      </head>
       <body>
         <a
           href="#main"
@@ -70,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <Preloader />
         <SmoothScroll />
         <ScrollDirector />
         <TabTitle />
