@@ -113,20 +113,44 @@ export function Record() {
           </ClipReveal>
         </div>
 
-        {/* PHOTO + REVIEW CARD -------------------------------------------- */}
+        {/* PHOTOGRAPHS + REVIEW CARD --------------------------------------- */}
         <div className="board-grid mt-24 gap-y-14 md:mt-36">
-          <div className="col-span-8 md:col-span-4">
+          <figure className="col-span-8 md:col-span-5">
             <MosaicReveal className="duo duo-ink aspect-[4/5] w-full" tile="#0F0E0C">
-              <Image src={photos.hecTrophy.src} alt={photos.hecTrophy.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_40%]" />
+              <Image src={photos.hecTrophy.src} alt={photos.hecTrophy.alt} fill sizes="(min-width: 768px) 52vw, 100vw" className="object-cover object-[50%_45%]" />
             </MosaicReveal>
-            <p className="mono mt-3 flex justify-between text-[color:var(--color-ash)]">
-              <span>Fig. 2 // 3rd position trophy</span>
-              <span>17th HEC</span>
+            <figcaption className="mono mt-3 flex justify-between gap-4 text-[color:var(--color-ash)]">
+              <span>Fig. 2 // Team captain, 3rd position trophy</span>
+              <span className="shrink-0">17th HEC</span>
+            </figcaption>
+          </figure>
+          <div className="col-span-8 md:col-span-3 md:col-start-6 md:pl-[10%]">
+            <div className="md:sticky md:top-[calc(var(--nav-h)+2rem)]">
+              <ReviewCard />
+            </div>
+          </div>
+        </div>
+
+        {/* CUI Tech Fest -------------------------------------------------- */}
+        <div className="board-grid mt-24 items-end gap-y-8 md:mt-36">
+          <ClipReveal className="plaque col-span-8 md:col-span-2">
+            <p className="mono text-[color:var(--color-ash)]">d // CUI Tech Fest FA&apos;26</p>
+            <p className="display mt-4 text-[clamp(3.4rem,6vw,6rem)] leading-[0.85]">
+              Win<em>ner</em>
             </p>
-          </div>
-          <div className="col-span-8 md:col-span-4 md:col-start-5 md:pl-[8%] md:pt-24">
-            <ReviewCard />
-          </div>
+            <p className="mt-5 text-[color:var(--color-ash)]">
+              <Ph>{photos.cuiWin.competition}</Ph>, COMSATS University Islamabad.
+            </p>
+          </ClipReveal>
+          <figure className="col-span-8 md:col-span-5 md:col-start-4">
+            <MosaicReveal className="duo duo-ink aspect-[4/3] w-full" tile="#0F0E0C">
+              <Image src={photos.cuiWin.src} alt={photos.cuiWin.alt} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover object-[45%_50%]" />
+            </MosaicReveal>
+            <figcaption className="mono mt-3 flex justify-between text-[color:var(--color-ash)]">
+              <span>Fig. 3 // Winner cheque</span>
+              <span>Islamabad</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
@@ -138,7 +162,6 @@ export function Record() {
         .medal-face{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(135deg,#c9a66d,#8c6c3e);color:#0F0E0C;box-shadow:inset 0 0 0 4px rgba(15,14,12,.25),inset 0 0 0 5px rgba(241,236,226,.35);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d}
         .plaque:hover .medal-face{transform:rotateY(180deg) rotateX(8deg)}
         .duo-ink{background:#0F0E0C}
-        .duo-ink img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.15) brightness(.92)}
       `}</style>
     </section>
   );

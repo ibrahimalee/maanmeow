@@ -12,10 +12,10 @@ export function Intro() {
       <div className="board-grid gap-y-12">
         <div className="col-span-8 md:col-span-3 md:row-span-2">
           <MosaicReveal className="duo aspect-[4/5] w-full max-md:w-[78%]">
-            <Image src={photos.atTheBoard.src} alt={photos.atTheBoard.alt} fill sizes="(min-width: 768px) 34vw, 78vw" className="object-cover object-[50%_30%]" />
+            <Image src={photos.atTheBoard.src} alt={photos.atTheBoard.alt} fill sizes="(min-width: 768px) 34vw, 78vw" className="object-cover object-[62%_88%]" />
           </MosaicReveal>
           <p className="mono mt-3 flex justify-between text-[color:var(--graphite)] max-md:w-[78%]">
-            <span>Fig. 1 // Thinking time</span>
+            <span>Fig. 1 // The board, the hand, the decision</span>
             <span>Islamabad</span>
           </p>
         </div>

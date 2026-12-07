@@ -616,6 +616,12 @@ export const photos = {
     src: "/images/at-the-board.jpg",
     alt: "Abdulrehman Zaheer thinking over a wooden chess board during an outdoor game",
   },
+  cuiWin: {
+    src: "/images/cui-tech-fest.jpg",
+    alt: "Abdulrehman Zaheer holding the winner cheque at CUI Tech Fest FA'26, COMSATS University Islamabad",
+    /** What he won at the Tech Fest — fill in, e.g. "Chess Competition" */
+    competition: "[CUI TECH FEST COMPETITION NAME]",
+  },
   hecTrophy: {
     src: "/images/hec-top-3-trophy.jpg",
     alt: "Abdulrehman Zaheer and his university team holding the 3rd position trophy at the All Pakistan HEC Inter-University Chess Championship",

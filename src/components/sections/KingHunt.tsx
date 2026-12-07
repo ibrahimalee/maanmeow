@@ -45,7 +45,7 @@ export function KingHunt() {
     if (reduce) return;
     const el = section.current!;
     el.dataset.boardDriven = "true";
-    const unit = () => Math.max(70, window.innerHeight * 0.11);
+    const unit = () => Math.max(46, window.innerHeight * 0.068);
     const trig = ScrollTrigger.create({
       trigger: el,
       pin: pin.current,

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { credentials, linkSets, links, nav, person, sectionIds } from "@/content";
+import { credentials, linkSets, links, nav, person, photos, sectionIds } from "@/content";
 import { gsap, SplitText } from "@/lib/gsap";
 import { onIntro } from "@/lib/intro";
 import { Coordinates } from "@/components/ui/Coordinates";
@@ -8,6 +8,7 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { HeroKing } from "@/components/three/HeroKing";
+import Image from "next/image";
 
 /**
  * 01. OPENING
@@ -22,6 +23,8 @@ export function Hero() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const name = el.querySelector<HTMLElement>(".hero-name")!;
     const fades = el.querySelectorAll<HTMLElement>("[data-rise]");
+    const photo = el.querySelector<HTMLElement>("[data-photo]");
+    const photoImg = photo!.querySelector("img")!;
     const stamp = el.querySelector<SVGRectElement>(".stamp-border");
     const stampText = el.querySelector<HTMLElement>(".stamp-text");
     const stampBox = el.querySelector<HTMLElement>(".hero-stamp");
@@ -38,6 +41,8 @@ export function Hero() {
       gsap.set([name, stampBox], { autoAlpha: 1 });
       gsap.set(split.chars, { yPercent: 118 });
       gsap.set(fades, { autoAlpha: 0, y: 18 });
+      gsap.set(photo, { clipPath: "inset(100% 0% 0% 0%)" });
+      gsap.set(photoImg, { scale: 1.18 });
       gsap.set(stampText, { autoAlpha: 0 });
     }, el);
 
@@ -49,6 +54,8 @@ export function Hero() {
           duration: 1.5,
           stagger: (i: number) => (i < person.firstName.length ? i * 0.028 : 0.16 + (i - person.firstName.length) * 0.035),
         })
+          .to(photo, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut" }, 0)
+          .to(photoImg, { scale: 1, duration: 2.2, ease: "expo.out" }, 0.3)
           .to(fades, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.07 }, 0.75)
           .to(stamp, { strokeDashoffset: 0, duration: 1.4, ease: "power4.inOut" }, 0.9)
           .to(stampText, { autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 1.6)
@@ -103,7 +110,24 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="relative z-10 mt-auto board-grid">
+      {/* His photograph: fills the space above the name, which overlaps its lower edge */}
+      <div className="board-grid min-h-0 flex-1 pt-[7.5rem] md:pt-2">
+        <figure className="hero-photo relative col-span-6 min-h-[180px] overflow-hidden md:col-span-3 md:col-start-2" data-photo>
+          <Image
+            src={photos.atTheBoard.src}
+            alt={photos.atTheBoard.alt}
+            fill
+            priority
+            sizes="(min-width: 768px) 30vw, 75vw"
+            className="photo-warm object-cover object-[38%_30%] md:object-[50%_32%]"
+          />
+          <figcaption className="mono absolute left-0 top-0 bg-[color:var(--ivory)] px-2 py-1 text-[10px] max-md:hidden">
+            Fig. 0 // At the board, Islamabad
+          </figcaption>
+        </figure>
+      </div>
+
+      <div className="relative z-10 board-grid">
         <h1 id="hero-title" className="display hero-name col-span-8" data-intro>
           <span className="block">{person.firstName}</span>{" "}
           <em className="hero-last block">{person.lastName}</em>
@@ -162,7 +186,9 @@ export function Hero() {
         .hero-name .hero-line{padding:0 .12em .06em 0;margin:0 -.12em -.06em 0}
 
         /* the king: phones above the name, desktop on the right files */
-        .hero-king{right:calc(var(--gutter) + var(--rail) - 4vw);top:calc(var(--nav-h) + 0.5rem);height:calc(100svh - var(--nav-h) - 23rem);max-height:520px;}
+        .hero-king{z-index:5;right:calc(var(--gutter) - 9vw);top:calc(var(--nav-h) + 9.5rem);height:calc(100svh - var(--nav-h) - 29rem);max-height:300px;}
+        .hero-photo{margin-bottom:-6vw}
+        @media (min-width:768px){.hero-photo{margin-bottom:-2.2vw}}
         @media (min-width:768px){
           .hero-king{right:calc(var(--gutter) + var(--rail) - 3vw);top:auto;bottom:7.5rem;height:min(74svh, 760px);max-height:none;}
         }

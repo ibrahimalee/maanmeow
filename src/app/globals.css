@@ -393,17 +393,18 @@
 }
 
 
-/* Duotone photographs: ink shadows on ivory paper */
-.duo {
-  background: var(--ivory);
+/* Photographs in colour, with a gentle warm grade so they sit on the paper */
+.duo,
+.hero-photo {
+  background: var(--paper);
   overflow: hidden;
 }
-.duo img {
-  filter: grayscale(1) contrast(1.12) brightness(1.04);
-  mix-blend-mode: multiply;
-  transition: filter 0.8s var(--ease-expo), transform 1.2s var(--ease-expo);
+.duo img,
+.photo-warm {
+  filter: saturate(0.92) contrast(1.04) sepia(0.06);
+  transition: filter 0.8s var(--ease-expo), transform 1.4s var(--ease-expo);
 }
 .duo:hover img {
-  filter: grayscale(0.2) contrast(1.05);
-  transform: scale(1.03);
+  filter: saturate(1.02) contrast(1.06);
+  transform: scale(1.035);
 }
