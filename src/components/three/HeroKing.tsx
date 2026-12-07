@@ -22,7 +22,8 @@ function pickMode(): { mode: Mode; detail: "high" | "low" } {
     const c = document.createElement("canvas");
     webgl = !!(c.getContext("webgl2") || c.getContext("webgl"));
   } catch {}
-  if (reduce || saveData || !webgl || (cores <= 4 && memory <= 4)) return { mode: "static", detail: "low" };
+  const narrow = window.matchMedia("(max-width: 767px)").matches; // the hero king is hidden on phones
+  if (narrow || reduce || saveData || !webgl || (cores <= 4 && memory <= 4)) return { mode: "static", detail: "low" };
   return { mode: "3d", detail: touch || cores <= 6 ? "low" : "high" };
 }
 

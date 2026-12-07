@@ -110,24 +110,24 @@ export function Hero() {
         </p>
       </div>
 
-      {/* His photograph: fills the space above the name, which overlaps its lower edge */}
-      <div className="board-grid min-h-0 flex-1 pt-[7.5rem] md:pt-2">
-        <figure className="hero-photo relative col-span-6 min-h-[180px] overflow-hidden md:col-span-3 md:col-start-2" data-photo>
-          <Image
-            src={photos.atTheBoard.src}
-            alt={photos.atTheBoard.alt}
-            fill
-            priority
-            sizes="(min-width: 768px) 30vw, 75vw"
-            className="photo-warm object-cover object-[38%_30%] md:object-[50%_32%]"
-          />
-          <figcaption className="mono absolute left-0 top-0 bg-[color:var(--ivory)] px-2 py-1 text-[10px] max-md:hidden">
-            Fig. 0 // At the board, Islamabad
-          </figcaption>
-        </figure>
-      </div>
+      {/* His photograph: a full-height plate on the right files (desktop),
+          a full-bleed band under the nav (phones) */}
+      <figure className="hero-photo absolute overflow-hidden" data-photo>
+        <Image
+          src={photos.atTheBoard.src}
+          alt={photos.atTheBoard.alt}
+          fill
+          priority
+          sizes="(min-width: 768px) 34vw, 100vw"
+          className="photo-hero object-cover object-[46%_34%] md:object-[44%_50%]"
+        />
+        <span className="photo-grain" aria-hidden="true" />
+        <figcaption className="mono absolute bottom-0 right-0 bg-[color:var(--ivory)] px-3 py-2 text-[10px]">
+          Fig. 0 // At the board, Islamabad
+        </figcaption>
+      </figure>
 
-      <div className="relative z-10 board-grid">
+      <div className="relative z-10 board-grid mt-auto">
         <h1 id="hero-title" className="display hero-name col-span-8" data-intro>
           <span className="block">{person.firstName}</span>{" "}
           <em className="hero-last block">{person.lastName}</em>
@@ -135,7 +135,7 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 board-grid mt-8 items-end gap-y-6 md:mt-10">
-        <p className="mono col-span-8 md:col-span-4" data-rise>
+        <p className="mono col-span-8 md:col-span-5" data-rise>
           {credentials.heroLine.map((t, i) => (
             <span key={t}>
               <span className="whitespace-nowrap">
@@ -146,7 +146,7 @@ export function Hero() {
           ))}
         </p>
 
-        <div className="col-span-8 flex flex-wrap items-center gap-x-8 gap-y-5 md:col-span-4 md:justify-end" data-rise>
+        <div className="col-span-8 flex flex-wrap items-center gap-x-8 gap-y-5 md:col-span-5" data-rise>
           <Magnetic>
             <ScrollLink target={nav.cta.target} className="btn-accent">
               <span className="btn-sq" aria-hidden="true" />
@@ -158,7 +158,7 @@ export function Hero() {
           </ScrollLink>
         </div>
 
-        <ul className="mono col-span-6 flex gap-3 text-[color:var(--graphite)] md:col-span-4" data-rise aria-label="Find me on">
+        <ul className="mono col-span-6 flex gap-3 text-[color:var(--graphite)] md:col-span-3 md:col-start-1" data-rise aria-label="Find me on">
           {linkSets.heroRow.map((k, i) => (
             <li key={k} className="flex gap-3">
               {i > 0 && <span aria-hidden="true">/</span>}
@@ -170,7 +170,7 @@ export function Hero() {
         </ul>
 
         {/* Scroll cue: a pawn steps forward, forever */}
-        <p className="mono col-span-2 flex items-center justify-end gap-3 md:col-span-4" data-rise aria-hidden="true">
+        <p className="mono col-span-2 flex items-center justify-end gap-3 md:col-span-2 md:pr-8" data-rise aria-hidden="true">
           <span className="scroll-cue" />
           1. b3 d5
         </p>
@@ -181,18 +181,23 @@ export function Hero() {
            Phones: "Abdulrehman" fills the content width exactly
            (--k = measured width of the word in em). */
         .hero-name{--k:4.37;font-size:calc((100vw - var(--rail) - var(--gutter) * 2) / var(--k));}
-        @media (min-width:768px){.hero-name{font-size:min(13vw, calc((100vw - var(--rail) - var(--gutter) * 2) / var(--k)));}}
+        @media (min-width:768px){.hero-name{font-size:calc((100vw - var(--rail) - var(--gutter) * 2) / 8 * 4.75 / var(--k));}}
         .hero-last{padding-left:calc(100% / 8 * 2)}
         .hero-name .hero-line{padding:0 .12em .06em 0;margin:0 -.12em -.06em 0}
 
         /* the king: phones above the name, desktop on the right files */
-        .hero-king{z-index:5;right:calc(var(--gutter) - 9vw);top:calc(var(--nav-h) + 9.5rem);height:calc(100svh - var(--nav-h) - 29rem);max-height:300px;}
-        .hero-photo{margin-bottom:-6vw}
-        @media (min-width:768px){.hero-photo{margin-bottom:-2.2vw}}
+        /* phones: photo band under the nav, king rests on its lower edge */
+        .hero{padding-top:calc(var(--nav-h) + 48svh + 2.5rem)}
+        .hero-photo{left:0;right:0;top:var(--nav-h);height:48svh;background:#2a221b}
+        .hero-king{display:none}
+        .hero-stamp{background:var(--ivory);z-index:5}
         @media (min-width:768px){
-          .hero-king{right:calc(var(--gutter) + var(--rail) - 3vw);top:auto;bottom:7.5rem;height:min(74svh, 760px);max-height:none;}
+          .hero{padding-top:calc(var(--nav-h) + 3rem)}
+          /* desktop: the photo is a plate on files f–h, bleeding to the edge and the bottom */
+          .hero-photo{left:auto;right:var(--rail);top:var(--nav-h);bottom:0;height:auto;width:calc((100vw - var(--rail) - var(--gutter) * 2) / 8 * 3 + var(--gutter))}
+          /* the king stands on the name, files c–e */
+          .hero-king{display:block;right:auto;left:calc(var(--gutter) + (100vw - var(--rail) - var(--gutter) * 2) / 8 * 2.4);top:calc(var(--nav-h) + 0.25rem);bottom:auto;height:42svh;max-height:none;}
         }
-
         .hero-stamp{left:var(--gutter);top:calc(var(--nav-h) + 2.75rem);width:104px;height:104px;}
         @media (max-width:767px){.hero-stamp{width:88px;height:88px}}
 

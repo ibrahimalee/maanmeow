@@ -408,3 +408,17 @@
   filter: saturate(1.02) contrast(1.06);
   transform: scale(1.035);
 }
+
+/* Hero photograph: graded into the board's palette (warm blacks, paper highlights) */
+.photo-hero {
+  filter: sepia(0.34) saturate(0.78) contrast(1.08) brightness(0.97);
+}
+.photo-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(15, 14, 12, 0.32), transparent 38%),
+    linear-gradient(to right, rgba(241, 236, 226, 0.12), transparent 30%);
+  mix-blend-mode: multiply;
+}
