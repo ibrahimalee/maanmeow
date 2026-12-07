@@ -10,7 +10,7 @@ export function Programs() {
     <section id={sectionIds.programs} data-surface="light" aria-labelledby="programs-title" className="sq-light frame relative pb-28 pt-[calc(var(--nav-h)+4rem)] md:pb-36">
       <Coordinates />
       <div className="board-grid items-end gap-y-6">
-        <p className="mono col-span-8 text-[color:var(--accent)] md:col-span-2">06 // Endgame</p>
+        <p className="mono col-span-8 text-[color:var(--accent)] md:col-span-2">07 // Endgame</p>
         <SplitReveal id="programs-title" className="display col-span-8 text-[clamp(3rem,8vw,8.5rem)] md:col-span-6">
           Lessons, <em>by level.</em>
         </SplitReveal>

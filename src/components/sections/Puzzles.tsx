@@ -25,7 +25,7 @@ export function Puzzles() {
     <section id={sectionIds.puzzles} data-surface="light" aria-labelledby="puzzles-title" className="sq-light relative pb-28 pt-[calc(var(--nav-h)+4rem)] md:pb-36">
       <Coordinates />
       <div className="frame board-grid items-end gap-y-6">
-        <p className="mono col-span-8 text-[color:var(--accent)] md:col-span-2">07 // Your turn</p>
+        <p className="mono col-span-8 text-[color:var(--accent)] md:col-span-2">08 // Your turn</p>
         <SplitReveal id="puzzles-title" className="display col-span-8 text-[clamp(3rem,8vw,8.5rem)] md:col-span-6">
           Find the <em>move.</em>
         </SplitReveal>

@@ -120,7 +120,7 @@ export function KingHunt() {
           {/* text column (below the board on phones) */}
           <div className="order-2 flex min-h-0 flex-col md:order-1">
             <h2 id="hunt-title" className="mono text-[color:var(--brass)]">
-              02 // The king hunt <span className="text-[color:var(--color-ash)]">// {panel.phase}</span>
+              03 // The king hunt <span className="text-[color:var(--color-ash)]">// {panel.phase}</span>
             </h2>
             <p key={panel.line} className="hunt-swap display mt-3 max-w-[14ch] text-[clamp(1.9rem,5.4vw,5.6rem)] max-md:max-w-none">
               {panel.line.split(". ").map((s, i, a) => (
@@ -221,7 +221,7 @@ function StaticKingHunt() {
   return (
     <section id={sectionIds.board} data-surface="dark" aria-labelledby="hunt-title" className="sq-dark on-ink frame py-28">
       <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[color:var(--color-line-inv)] pb-3">
-        <h2 id="hunt-title" className="mono text-[color:var(--brass)]">02 // The king hunt</h2>
+        <h2 id="hunt-title" className="mono text-[color:var(--brass)]">03 // The king hunt</h2>
         <SiteLink to="chesscom" className="mono draw-line text-[color:var(--brass)]">View on Chess.com {"->"}</SiteLink>
       </div>
       <ol className="mt-10 grid gap-12 md:grid-cols-2 xl:grid-cols-3">

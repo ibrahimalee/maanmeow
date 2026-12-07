@@ -10,7 +10,7 @@ import type { ThreeElements } from "@react-three/fiber";
  *
  * Profile points are (radius, height), traced bottom to top.
  */
-const PROFILE: [number, number][] = [
+export const PROFILE: [number, number][] = [
   [0.0, 0.0],
   [0.98, 0.0],
   [1.0, 0.05],

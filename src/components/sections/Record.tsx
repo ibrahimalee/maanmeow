@@ -36,7 +36,7 @@ export function Record() {
       <Coordinates />
       <div className="frame">
         <div className="board-grid items-end gap-y-6">
-          <p className="mono col-span-8 text-[color:var(--brass)] md:col-span-2">03 // Middlegame</p>
+          <p className="mono col-span-8 text-[color:var(--brass)] md:col-span-2">04 // Middlegame</p>
           <SplitReveal id="record-title" className="display col-span-8 text-[clamp(3.2rem,9vw,9.5rem)] md:col-span-6">
             The <em>record.</em>
           </SplitReveal>

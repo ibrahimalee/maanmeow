@@ -123,6 +123,7 @@ export const linkSets = {
 /** Section ids are used by nav, scoresheet rail and the review-card jump links. */
 export const sectionIds = {
   hero: "opening",
+  ladder: "path",
   board: "games",
   intro: "intro",
   record: "record",
@@ -377,7 +378,8 @@ export const scrollScript: {
   from: number;
   to: number;
 }[] = [
-  { id: sectionIds.hero, phase: "OPENING", from: 0, to: 8 }, //       through 4...e5
+  { id: sectionIds.hero, phase: "OPENING", from: 0, to: 4 }, //       through 2...Nc6
+  { id: sectionIds.ladder, phase: "OPENING", from: 4, to: 8 }, //     through 4...e5
   { id: sectionIds.board, phase: "ANALYSIS", from: 0, to: 36 }, //   driven by the board
   { id: sectionIds.intro, phase: "OPENING", from: 8, to: 12 }, //   through 6...Nf6
   { id: sectionIds.record, phase: "MIDDLEGAME", from: 12, to: 18 }, // through 9...Nxh5
@@ -448,6 +450,57 @@ export const openings = [
   "London System",
   "Nimzo-Larsen",
 ];
+
+/* ------------------------------------------------------------------ */
+/* Piece by piece — the travelling piece changes shape at each stage    */
+/* ------------------------------------------------------------------ */
+
+export const ladder = {
+  title: "Piece by piece",
+  steps: [
+    // [REVIEW WITH ABDULREHMAN] all five stages
+    {
+      piece: "k",
+      stage: "How I teach",
+      title: "Every piece learns its job.",
+      em: "So will you.",
+      body: "Lessons grow the way a game does: from a pawn's first step to a queen on the last rank. Keep scrolling to walk the path.",
+      program: null,
+    },
+    {
+      piece: "p",
+      stage: "Stage 01 // Foundations",
+      title: "Everyone starts",
+      em: "as a pawn.",
+      body: "How the pieces move and work together, the first checkmates, and opening principles that keep you out of trouble. No rating needed.",
+      program: "Beginner Foundations",
+    },
+    {
+      piece: "b",
+      stage: "Stage 02 // Tactics",
+      title: "Learn to see",
+      em: "the long diagonal.",
+      body: "Forks, pins, skewers and discovered attacks, drilled until you spot them in your own games before your opponent does.",
+      program: "Club Player",
+    },
+    {
+      piece: "r",
+      stage: "Stage 03 // Endgames",
+      title: "Endgames turn good positions",
+      em: "into wins.",
+      body: "King activity, rook endings and technique: converting the advantage you worked for instead of letting it slip.",
+      program: "Club Player",
+    },
+    {
+      piece: "q",
+      stage: "Stage 04 // Competition",
+      title: "Reach the last rank.",
+      em: "Promote.",
+      body: "An opening repertoire you understand, calculation under the clock, and preparation for rated games and tournaments.",
+      program: "Competitive Prep",
+    },
+  ],
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Method — [EDIT to match how he actually coaches]                     */

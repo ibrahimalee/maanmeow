@@ -102,7 +102,7 @@ function Rig({ inputs, detail, variant }: { inputs: React.RefObject<KingInputs>;
 }
 
 /** Studio light built from light-formers: nothing is downloaded. */
-function Studio() {
+export function Studio() {
   return (
     <Environment resolution={256} frames={1}>
       <color attach="background" args={["#0b0a09"]} />

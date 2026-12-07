@@ -46,7 +46,7 @@ export function Method() {
       <div className="flex h-full flex-col pb-20 pt-[calc(var(--nav-h)+4rem)] min-[900px]:pb-10">
         <div className="frame flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="mono text-[color:var(--brass)]">05 // Method</p>
+            <p className="mono text-[color:var(--brass)]">06 // Method</p>
             <h2 id="method-title" className="display mt-4 text-[clamp(3rem,8vw,8.5rem)]">
               How I <em>coach.</em>
             </h2>

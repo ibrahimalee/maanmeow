@@ -1,4 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
+import { Ladder } from "@/components/sections/Ladder";
+import { PieceStage } from "@/components/three/PieceStage";
 import { KingHunt } from "@/components/sections/KingHunt";
 import { Intro } from "@/components/sections/Intro";
 import { Record } from "@/components/sections/Record";
@@ -12,14 +14,16 @@ import { CheckerSeam } from "@/components/ui/CheckerSeam";
 
 /**
  * The page is one game: light and dark squares alternate down the page.
- * Opening (hero, the king hunt, intro) → Middlegame (record, brilliant
+ * Opening (hero, piece by piece, the king hunt, intro) → Middlegame (record, brilliant
  * moves, method) → Endgame (programs, puzzles) → Checkmate (contact).
  * Voices appears only when real testimonials exist in content.ts.
  */
 export default function Home() {
   return (
     <>
+      <PieceStage />
       <Hero />
+      <Ladder />
       <CheckerSeam from="light" to="dark" />
       <KingHunt />
       <CheckerSeam from="dark" to="light" />

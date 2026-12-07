@@ -80,7 +80,7 @@ export function Hero() {
       <Coordinates />
 
       {/* The king, standing on a square of the h-file */}
-      <HeroKing heroId={sectionIds.hero} className="hero-king absolute" />
+      <HeroKing className="hero-king absolute" />
 
       {/* HEC stamp: a square seal, top-left on the a-file */}
       <div className="hero-stamp absolute" data-intro>

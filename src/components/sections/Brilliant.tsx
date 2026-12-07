@@ -56,7 +56,7 @@ export function Brilliant() {
     <section id={sectionIds.brilliant} data-surface="light" aria-labelledby="brilliant-title" className="sq-light relative overflow-hidden pb-28 pt-[calc(var(--nav-h)+4rem)] md:pb-36">
       <Coordinates />
       <div className="frame board-grid items-end gap-y-6">
-        <p className="mono col-span-8 text-[color:var(--accent)] md:col-span-2">04 // His games</p>
+        <p className="mono col-span-8 text-[color:var(--accent)] md:col-span-2">05 // His games</p>
         <SplitReveal id="brilliant-title" className="display col-span-8 text-[clamp(3rem,7.6vw,8rem)] md:col-span-6">
           Moves worth a double <em>exclamation.</em>
         </SplitReveal>
